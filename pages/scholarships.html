@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scholarships - Mind Mentorship</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-root="../" data-page="scholarships">
+
+<main>
+  <div class="pagehead">
+    <div class="wrap">
+      <div class="eyebrow">Scholarships</div>
+      <h1>Scholarships you can apply for from Mongolia</h1>
+      <p class="lead">Every ticket shows whether the call is open, coming soon or closed, and the date we last checked it. Open “Full details” to see who can apply and how.</p>
+    </div>
+  </div>
+
+  <section style="padding-top:8px">
+    <div class="wrap">
+      <div class="dest" id="dest" role="group" aria-label="Destination country"></div>
+      <div class="filters">
+        <input type="search" id="q" placeholder="Search by name, organization or country">
+        <select id="fStatus">
+          <option value="">Any status</option>
+          <option value="open">Open now</option>
+          <option value="soon">Opening soon</option>
+          <option value="varies">Deadline varies</option>
+          <option value="closed">Closed for now</option>
+        </select>
+        <select id="fLevel"><option value="">All levels</option><option>Bachelor</option><option>Master</option><option>PhD</option></select>
+        <select id="fField"><option value="">All majors</option></select>
+        <select id="fCountry" hidden></select>
+        <label class="check"><input type="checkbox" id="onlySaved"> Saved only</label>
+      </div>
+      <div class="count" id="count"></div>
+      <div id="list"></div>
+    </div>
+  </section>
+</main>
+
+<script src="../js/data.js"></script>
+<script src="../js/layout.js"></script>
+<script src="../js/scholarships.js"></script>
+</body>
+</html>

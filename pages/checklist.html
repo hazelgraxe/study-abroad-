@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Application checklist - Mind Mentorship</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-root="../" data-page="checklist">
+
+<main>
+  <div class="pagehead">
+    <div class="wrap">
+      <div class="eyebrow">Checklist</div>
+      <h1>Your application checklist</h1>
+      <p class="lead">Ten steps from “I want to go” to “I applied.” Tick them off as you go. Add your deadline and every step gets a suggested date that you can put in your calendar. Your progress is saved in this browser.</p>
+    </div>
+  </div>
+
+  <section style="padding-top:20px">
+    <div class="wrap">
+      <div class="cl-top">
+        <div class="card">
+          <div class="cl-count" id="count"></div>
+          <div class="bigbar"><i id="bar"></i></div>
+          <p class="meta" id="next"></p>
+        </div>
+
+        <div class="card">
+          <h3>Plan backwards from your deadline</h3>
+          <label class="lbl" for="when">Application deadline</label>
+          <input type="date" id="when">
+          <label class="lbl" for="pick">Or use a scholarship deadline</label>
+          <select id="pick"></select>
+          <div class="btns">
+            <button class="btn" id="ics" type="button">Add to my calendar</button>
+            <button class="btn ghost" id="clear" type="button">Clear date</button>
+          </div>
+          <p class="meta" id="planmsg" role="status"></p>
+        </div>
+      </div>
+
+      <div id="phases"></div>
+
+      <div class="btns">
+        <a class="btn" href="scholarships.html">Find scholarships</a>
+        <a class="btn ghost" href="test.html">Take the major test</a>
+        <button class="btn ghost" id="reset" type="button">Reset checklist</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="../js/data.js"></script>
+<script src="../js/layout.js"></script>
+<script src="../js/checklist.js"></script>
+</body>
+</html>
