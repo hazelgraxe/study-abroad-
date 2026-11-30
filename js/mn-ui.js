@@ -49,7 +49,7 @@ Object.assign(window.MN, {
   "Personal mentoring": "Хувийн ментор",
   "Undral Batsaikhan, founder of Mind Mentorship": "Ундрал Батсайхан, Mind Mentorship-ийн үүсгэн байгуулагч",
   "students mentored": "ментороос зөвлөгөө авсан оюутан",
-  "countries surveyed": "улсад судалгаа хийсэн",
+  "countries surveyed": "улсын сурагчдаас судалгаа авсан",
   "scholarship finder": "тэтгэлэг хайгч",
   "countries surveyed about their struggles": "улсын оюутнаас тулгардаг бэрхшээлийн талаар судалсан",
   "scholarship finder, major test and checklist": "тэтгэлэг хайгч, мэргэжлийн тест, өргөдлийн жагсаалт",
