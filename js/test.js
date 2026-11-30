@@ -1,144 +1,82 @@
-const groups = {
-  computing: "Computing & Data",
-  engineering: "Engineering",
-  business: "Business & Economics",
-  health: "Health & Life Sciences",
-  science: "Natural Sciences & Math",
-  arts: "Arts & Design",
-  social: "Social Sciences & Education"
-};
+const $ = function (id) { return document.getElementById(id); };
+const esc = function (t) { const d = document.createElement("div"); d.textContent = t; return d.innerHTML; };
 
-const questions = [
-  {
-    text: "Which free-weekend project sounds best?",
-    options: [
-      { text: "Build an app or website", points: { computing: 2, engineering: 1 } },
-      { text: "Design a poster, video or story", points: { arts: 2, social: 1 } },
-      { text: "Plan a small business or event", points: { business: 2, social: 1 } },
-      { text: "Volunteer at a clinic or care project", points: { health: 2, social: 1 } }
-    ]
-  },
-  {
-    text: "Which school subject did you enjoy most?",
-    options: [
-      { text: "Math or physics", points: { science: 2, engineering: 1, computing: 1 } },
-      { text: "Biology or chemistry", points: { health: 2, science: 1 } },
-      { text: "History, languages or literature", points: { social: 2, arts: 1 } },
-      { text: "Economics or anything about money and markets", points: { business: 2 } }
-    ]
-  },
-  {
-    text: "How do you like to solve problems?",
-    options: [
-      { text: "Break them into logical steps", points: { computing: 2, engineering: 1 } },
-      { text: "Run experiments and test ideas", points: { science: 2, health: 1 } },
-      { text: "Talk with people and understand their needs", points: { social: 2, business: 1 } },
-      { text: "Imagine creative new approaches", points: { arts: 2, business: 1 } }
-    ]
-  },
-  {
-    text: "Which headline would you most want to read?",
-    options: [
-      { text: "New AI system learns to predict disease", points: { computing: 2, health: 1 } },
-      { text: "New bridge design survives record earthquake", points: { engineering: 2 } },
-      { text: "Startup grows from a dorm room to 50 countries", points: { business: 2 } },
-      { text: "Scientists discover a new species", points: { science: 2 } }
-    ]
-  },
-  {
-    text: "What kind of workplace appeals to you?",
-    options: [
-      { text: "A lab or research team", points: { science: 2, health: 1 } },
-      { text: "A workshop or build site", points: { engineering: 2 } },
-      { text: "A studio or creative team", points: { arts: 2 } },
-      { text: "Classrooms, communities or public offices", points: { social: 2 } }
-    ]
-  },
-  {
-    text: "Which strength do your friends mention about you?",
-    options: [
-      { text: "You are analytical and precise", points: { computing: 1, science: 1, engineering: 1 } },
-      { text: "You are persuasive and organized", points: { business: 2, social: 1 } },
-      { text: "You are empathetic and a good listener", points: { health: 1, social: 2 } },
-      { text: "You are imaginative and original", points: { arts: 2 } }
-    ]
-  },
-  {
-    text: "What matters most in your future career?",
-    options: [
-      { text: "Solving hard technical problems", points: { computing: 1, engineering: 1, science: 1 } },
-      { text: "Earning well and building something of my own", points: { business: 2 } },
-      { text: "Helping people directly", points: { health: 2, social: 1 } },
-      { text: "Making things people enjoy", points: { arts: 2 } }
-    ]
-  },
-  {
-    text: "Which question fascinates you most?",
-    options: [
-      { text: "How does the human body work?", points: { health: 2, science: 1 } },
-      { text: "How do societies and economies change?", points: { social: 1, business: 2 } },
-      { text: "How can machines learn?", points: { computing: 2 } },
-      { text: "What makes a design beautiful or useful?", points: { arts: 1, engineering: 1 } }
-    ]
-  }
-];
+const quiz = $("quiz");
+let qi = 0;
+let choices = [];   // choices[i] = index of the answer picked for question i
 
-let current = 0;
-const scores = {};
-const box = document.getElementById("quiz");
+function start() { qi = 0; choices = []; showQuestion(); }
+
+// add up the points, and remember which answers pushed each major
+function totals() {
+  const scores = {}, reasons = {};
+  choices.forEach(function (c, i) {
+    const opt = QUESTIONS[i][1][c];
+    for (const m in opt[1]) {
+      scores[m] = (scores[m] || 0) + opt[1][m];
+      (reasons[m] = reasons[m] || []).push({ answer: opt[0], points: opt[1][m] });
+    }
+  });
+  return { scores: scores, reasons: reasons };
+}
 
 function showQuestion() {
-  if (current >= questions.length) {
-    showResult();
-    return;
-  }
+  if (qi >= QUESTIONS.length) { showResult(); return; }
+  const q = QUESTIONS[qi];
+  quiz.innerHTML =
+    '<div class="meta">Question ' + (qi + 1) + " of " + QUESTIONS.length + "</div>" +
+    '<div class="progress"><i style="width:' + (qi / QUESTIONS.length * 100) + '%"></i></div>' +
+    "<h3>" + esc(q[0]) + "</h3>";
 
-  const q = questions[current];
-  box.innerHTML = `
-    <p class="note">Question ${current + 1} of ${questions.length}</p>
-    <h2>${q.text}</h2>
-  `;
+  q[1].forEach(function (option, idx) {
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.textContent = option[0];
+    b.onclick = function () { choices[qi] = idx; qi++; showQuestion(); };
+    quiz.appendChild(b);
+  });
 
-  for (const opt of q.options) {
-    const button = document.createElement("button");
-    button.className = "option";
-    button.textContent = opt.text;
-
-    button.addEventListener("click", function () {
-      for (const field in opt.points) {
-        scores[field] = (scores[field] || 0) + opt.points[field];
-      }
-      current++;
-      showQuestion();
-    });
-
-    box.appendChild(button);
+  if (qi > 0) {
+    const back = document.createElement("button");
+    back.className = "btn ghost";
+    back.type = "button";
+    back.style.marginTop = "14px";
+    back.textContent = "Back";
+    back.onclick = function () { qi--; choices.pop(); showQuestion(); };
+    quiz.appendChild(back);
   }
 }
 
 function showResult() {
-  const ranked = Object.keys(groups).sort(function (a, b) {
-    return (scores[b] || 0) - (scores[a] || 0);
-  });
-  const top3 = ranked.slice(0, 3);
+  const t = totals();
+  const ranked = Object.keys(GROUPS)
+    .sort(function (a, b) { return (t.scores[b] || 0) - (t.scores[a] || 0); })
+    .slice(0, 3);
+  const max = t.scores[ranked[0]] || 1;
+  const close = ranked[1] && (t.scores[ranked[1]] || 0) >= 0.9 * max;
 
-  box.innerHTML = `
-    <h2>Your starting directions</h2>
-    <p class="note">This is a starting point, not a final answer. Use it to research these fields and talk with a mentor.</p>
-  `;
+  quiz.innerHTML =
+    "<h3>Your top three majors to explore</h3>" +
+    '<p class="meta">A starting point, not a final answer. Research these majors, look at the courses, and talk with students and mentors before you decide.</p>' +
+    (close ? '<p class="meta"><b>Your top two are very close,</b> so read both carefully.</p>' : "") +
+    ranked.map(function (k, i) {
+      const info = MAJOR_INFO[k] || {};
+      const pct = Math.round((t.scores[k] || 0) / max * 100);
+      const why = (t.reasons[k] || []).slice().sort(function (a, b) { return b.points - a.points; }).slice(0, 3);
+      return '<div class="card res"><div class="top"><strong>' + (i + 1) + ". " + esc(GROUPS[k]) + "</strong>" +
+        '<a class="btn ghost" href="scholarships.html?field=' + k + '">See scholarships</a></div>' +
+        '<div class="fill"><i style="width:' + pct + '%"></i></div>' +
+        '<p style="margin:12px 0 0">' + esc(info.desc || "") + "</p>" +
+        (why.length ? '<div class="why"><b>Why it came up</b><ul>' + why.map(function (w) { return "<li>You chose “" + esc(w.answer) + "”</li>"; }).join("") + "</ul></div>" : "") +
+        (info.subjects ? '<p style="margin:12px 0 0"><b>Typical first subjects:</b> ' + esc(info.subjects) + "</p>" : "") +
+        (info.paths ? '<p style="margin:12px 0 0"><b>Paths to look at:</b></p><div class="paths">' + info.paths.map(function (p) { return '<span class="tag">' + esc(p) + "</span>"; }).join("") + "</div>" : "") +
+        "</div>";
+    }).join("") +
+    '<div class="btns"><button class="btn ghost" id="again" type="button">Retake the test</button>' +
+    '<a class="btn" href="mentor.html">Talk to a mentor</a>' +
+    '<a class="btn ghost" href="checklist.html">Plan your application</a></div>';
 
-  top3.forEach(function (field, index) {
-    box.innerHTML += `<div class="card"><strong>${index + 1}. ${groups[field]}</strong></div>`;
-  });
-
-  box.innerHTML += `<button class="option" id="restart">Retake the test</button>`;
-  document.getElementById("restart").addEventListener("click", function () {
-    current = 0;
-    for (const key in scores) {
-      delete scores[key];
-    }
-    showQuestion();
-  });
+  $("again").onclick = start;
 }
 
-showQuestion();
+start();
